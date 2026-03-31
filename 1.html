@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Żelbet Mszana | Konstrukcje i Skateparki</title>
+    
+    <!-- Typografia techniczna i brutalistyczna -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;500&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* PALETA BARW - MONOCHROMATYCZNA (BETON) */
+        :root {
+            --bg-light: #F4F4F4; /* Jasny beton architektoniczny */
+            --bg-mid: #D1D1D1; /* Szalunek */
+            --bg-dark: #7A7A7A; /* Suchy beton */
+            --wet-concrete: #404040; /* Mokry beton */
+            --anthracite: #1A1A1A; /* Antracyt / Czerń */
+            --white: #FFFFFF;
+            
+            --font-display: 'Archivo', sans-serif;
+            --font-tech: 'Roboto Mono', monospace;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* RESET I BRUTALISTYCZNE PODSTAWY */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important; /* Zero zaokrągleń - brutalizm */
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--anthracite);
+            line-height: 1.5;
+            /* Subtelna tekstura ziarna na całej stronie */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; line-height: 1.1; }
+        .tech-text { font-family: var(--font-tech); text-transform: uppercase; }
+
+        /* GRID / LINIE PROJEKTOWE */
+        .grid-line-bottom { border-bottom: 2px solid var(--anthracite); }
+        .grid-line-right { border-right: 2px solid var(--anthracite); }
+
+        /* NAWIGACJA */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(244, 244, 244, 0.95);
+            backdrop-filter: blur(5px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 3px solid var(--anthracite);
+        }
+
+        .logo { font-size: 1.8rem; letter-spacing: -1px; color: var(--anthracite); text-decoration: none; }
+        .logo span { font-family: var(--font-tech); color: var(--bg-dark); font-size: 1.2rem; margin-left: 10px;}
+
+        .nav-links { display: flex; gap: 3rem; list-style: none; }
+        .nav-links a {
+            font-family: var(--font-tech);
+            color: var(--anthracite);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        .nav-links a:hover::after {
+            content: ''; position: absolute; left: -10%; bottom: -5px; width: 120%; height: 3px; background: var(--anthracite);
+        }
+
+        /* SEKCJA HERO */
+        #hero {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 5% 5% 5% 5%;
+            background: linear-gradient(to top, var(--anthracite) 0%, transparent 60%), 
+                        url('https://images.unsplash.com/photo-1565545363402-b2f342b47e85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            border-bottom: 10px solid var(--anthracite);
+            position: relative;
+        }
+
+        #hero h1 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 1rem; letter-spacing: -2px; }
+        #hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2rem; color: var(--bg-mid); }
+        
+        /* PRZYCISKI - EFEKT MOKREGO BETONU */
+        .btn {
+            display: inline-block;
+            background: var(--bg-mid); color: var(--anthracite);
+            font-family: var(--font-tech); font-weight: 700; font-size: 1rem;
+            padding: 1.2rem 2.5rem; text-decoration: none; text-transform: uppercase;
+            border: 3px solid var(--anthracite); cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        
+        .btn:hover {
+            background-color: var(--wet-concrete); color: var(--white);
+            border-color: var(--anthracite);
+            /* Tekstura aktywująca się na hover */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+        }
+
+        /* SEKCJE WSPÓLNE */
+        section { padding: 8rem 5%; }
+        .section-header { margin-bottom: 4rem; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--anthracite); padding-bottom: 1rem; }
+        .section-header h2 { font-size: clamp(2rem, 5vw, 4rem); }
+        .section-header span { font-family: var(--font-tech); color: var(--bg-dark); font-size: 1.2rem; }
+
+        /* DLACZEGO MY & STATYSTYKI */
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border: 2px solid var(--anthracite); }
+        .spec-card { padding: 3rem; background: var(--white); }
+        .spec-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .spec-card p { color: var(--bg-dark); }
+        
+        .stats-container { display: flex; gap: 4rem; margin-top: 4rem; flex-wrap: wrap; }
+        .stat-box { border-left: 8px solid var(--anthracite); padding-left: 1rem; }
+        .stat-number { font-family: var(--font-tech); font-size: 4rem; font-weight: 700; color: var(--anthracite); line-height: 1; display: flex; align-items: baseline;}
+        .stat-label { font-family: var(--font-tech); font-size: 0.9rem; color: var(--bg-dark); margin-top: 0.5rem; display: block; }
+
+        /* WYCENA - KALKULATOR */
+        .calc-wrapper { background: var(--white); border: 4px solid var(--anthracite); padding: 4rem; max-width: 900px; margin: 0 auto; }
+        .input-group { margin-bottom: 2.5rem; }
+        label { display: block; font-family: var(--font-tech); font-weight: 700; margin-bottom: 1rem; font-size: 1.1rem; }
+        
+        select {
+            width: 100%; padding: 1.2rem; border: 2px solid var(--anthracite);
+            background: var(--bg-light); font-family: var(--font-tech); font-size: 1rem;
+            cursor: pointer; appearance: none;
+        }
+
+        /* Brutalist Range Slider */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 30px; width: 20px; background: var(--anthracite); cursor: pointer; margin-top: -12px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: var(--bg-mid); border: 1px solid var(--anthracite); }
+        
+        .slider-value-display { font-family: var(--font-tech); font-size: 2rem; font-weight: 700; text-align: right; margin-top: 1rem; color: var(--bg-dark);}
+        
+        .result-box { margin-top: 3rem; padding: 2rem; background: var(--anthracite); color: var(--white); display: flex; justify-content: space-between; align-items: center;}
+        .result-box span { font-family: var(--font-tech); font-size: 1rem; color: var(--bg-mid); }
+        .result-box strong { font-family: var(--font-tech); font-size: 2.5rem; }
+
+        /* GALERIA MASONRY */
+        .gallery-filters { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        .filter-btn { background: transparent; border: 2px solid var(--anthracite); padding: 0.5rem 1.5rem; font-family: var(--font-tech); cursor: pointer; font-weight: 700; }
+        .filter-btn.active { background: var(--anthracite); color: var(--white); }
+
+        .masonry-grid { column-count: 3; column-gap: 1.5rem; }
+        .gallery-item { break-inside: avoid; margin-bottom: 1.5rem; position: relative; border: 2px solid var(--anthracite); overflow: hidden; }
+        .gallery-item img { width: 100%; display: block; filter: grayscale(100%) contrast(1.2); transition: 0.5s ease; }
+        .gallery-item:hover img { filter: grayscale(0%) contrast(1.1); transform: scale(1.03); }
+        .gallery-tag { position: absolute; top: 1rem; left: 1rem; background: var(--anthracite); color: var(--white); font-family: var(--font-tech); padding: 0.3rem 0.8rem; font-size: 0.8rem; }
+
+        /* FORMULARZ I KONTAKT */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        
+        .brief-form input, .brief-form textarea {
+            width: 100%; padding: 1.2rem; margin-bottom: 1.5rem;
+            border: 2px solid var(--anthracite); background: var(--white);
+            font-family: var(--font-tech); font-size: 1rem; color: var(--anthracite);
+        }
+        .brief-form input::placeholder, .brief-form textarea::placeholder { color: var(--bg-dark); }
+        .brief-form textarea { height: 150px; resize: vertical; }
+
+        .map-container { border: 4px solid var(--anthracite); height: 300px; margin-top: 2rem; background: var(--bg-mid); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;}
+        /* Symulacja mapy Google w Greyscale */
+        .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) contrast(1.2); }
+        
+        footer { background: var(--anthracite); color: var(--bg-mid); padding: 3rem 5%; display: flex; justify-content: space-between; font-family: var(--font-tech); font-size: 0.9rem;}
+
+        /* RWD */
+        @media(max-width: 900px) {
+            .masonry-grid { column-count: 2; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+        @media(max-width: 600px) {
+            .masonry-grid { column-count: 1; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .stats-container { flex-direction: column; gap: 2rem; }
+            .calc-wrapper { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAWIGACJA -->
+    <nav>
+        <a href="#" class="logo">ŻELBET MSZANA <span>[ ZM / 01 ]</span></a>
+        <ul class="nav-links">
+            <li><a href="#o-nas">PARAMETRY</a></li>
+            <li><a href="#wycena">KALKULATOR INWESTYCJI</a></li>
+            <li><a href="#galeria">PROJEKTY/FOTO</a></li>
+            <li><a href="#kontakt">BRIEF & KONTAKT</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <h1>TRWAŁOŚĆ<br>WYKUTA<br>W FORMIE.</h1>
+        <p>Specjalistyczne projektowanie i budowa obiektów z żelbetu. Filar naszej działalności: nowoczesne, monolityczne skateparki o najwyższym stopniu zatarcia.</p>
+        <div>
+            <a href="#wycena" class="btn">ROZPOCZNIJ WYCENĘ_</a>
+        </div>
+    </section>
+
+    <!-- DLACZEGO MY / SPECYFIKACJA -->
+    <section id="o-nas" class="grid-line-bottom">
+        <div class="section-header">
+            <h2>PARAMETRY TECHNICZNE</h2>
+            <span>SEC-01 // INFO</span>
+        </div>
+        
+        <div class="specs-grid">
+            <div class="spec-card grid-line-right grid-line-bottom">
+                <h3>BETON KONSTRUKCYJNY</h3>
+                <p>Wykorzystujemy mieszanki klasy C30/37 oraz C35/45. Wodoszczelność i mrozoodporność dostosowana do surowych warunków zewnętrznych.</p>
+            </div>
+            <div class="spec-card grid-line-right grid-line-bottom">
+                <h3>PRECYZJA FORM (CNC)</h3>
+                <p>Szalunki przygotowywane z milimetrową dokładnością. W przypadku skateparków gwarantuje to idealną płynność profili (transition).</p>
+            </div>
+            <div class="spec-card grid-line-bottom">
+                <h3>ZBROJENIE MONOLITYCZNE</h3>
+                <p>Zaawansowane siatki zbrojeniowe i pręty żebrowane zapobiegające pęknięciom skurczowym przy intensywnej eksploatacji.</p>
+            </div>
+        </div>
+
+        <div class="stats-container" id="stats-section">
+            <div class="stat-box">
+                <div class="stat-number"><span class="counter" data-target="1500">0</span><span style="font-size: 2rem; margin-left: 5px;">m²</span></div>
+                <span class="stat-label">WYLANE W TYM ROKU</span>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number"><span class="counter" data-target="42">0</span></div>
+                <span class="stat-label">ZREALIZOWANE SKATEPARKI</span>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number"><span class="counter" data-target="100">0</span><span style="font-size: 2rem; margin-left: 5px;">%</span></div>
+                <span class="stat-label">MONOLITYCZNEJ STRUKTURY</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- KALKULATOR -->
+    <section id="wycena" class="grid-line-bottom" style="background-color: var(--bg-mid);">
+        <div class="section-header">
+            <h2>KALKULATOR KOSZTÓW</h2>
+            <span>SEC-02 // CALC</span>
+        </div>
+
+        <div class="calc-wrapper">
+            <div class="input-group">
+                <label>TYP INWESTYCJI [KLASYFIKACJA]</label>
+                <select id="calc-type">
+                    <option value="1100">SKATEPARK - MONOLIT (ŚR. 1100 PLN / m²)</option>
+                    <option value="400">PŁYTA FUNDAMENTOWA - DOM (ŚR. 400 PLN / m²)</option>
+                    <option value="750">OBIEKT INSTYTUCJONALNY / PLAC (ŚR. 750 PLN / m²)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>METRAŻ PROJEKTOWY [ m² ]</label>
+                <input type="range" id="calc-slider" min="50" max="2500" value="450" step="10">
+                <div class="slider-value-display"><span id="slider-val">450</span> m²</div>
+            </div>
+
+            <div class="result-box">
+                <span>SZACUNKOWY KOSZT<br>INWESTYCJI:</span>
+                <strong id="calc-result">495 000 PLN</strong>
+            </div>
+            <p style="margin-top: 1rem; font-family: var(--font-tech); font-size: 0.8rem; color: var(--bg-dark);">* Wartość szacunkowa netto. Nie zawiera kosztów robót ziemnych oraz podbudowy. Ostateczna wycena zależy od skomplikowania formy.</p>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="grid-line-bottom">
+        <div class="section-header">
+            <h2>DOKUMENTACJA WIZUALNA</h2>
+            <span>SEC-03 // ARCHIVE</span>
+        </div>
+
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">WSZYSTKO</button>
+            <button class="filter-btn" data-filter="cad">PROJEKTY [CAD]</button>
+            <button class="filter-btn" data-filter="foto">REALIZACJE [FOTO]</button>
+        </div>
+
+        <div class="masonry-grid" id="gallery-grid">
+            <!-- FOTO -->
+            <div class="gallery-item foto">
+                <div class="gallery-tag">FOTO / BOWL</div>
+                <img src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Betonowy bowl">
+            </div>
+            <div class="gallery-item foto">
+                <div class="gallery-tag">FOTO / FUNDAMENTY</div>
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Konstrukcja żelbetowa">
+            </div>
+            <div class="gallery-item foto">
+                <div class="gallery-tag">FOTO / ARCHITEKTURA</div>
+                <img src="surowybeton.jpg" alt="Surowy beton schody">
+            </div>
+            <!-- CAD/3D (Zastąpione dopasowanymi zdjęciami jako placeholder) -->
+            <div class="gallery-item cad">
+                <div class="gallery-tag">CAD / RZUT PLAZY</div>
+                <img src="cadskatepark.jpg" alt="Rzut architektoniczny">
+            </div>
+            <div class="gallery-item cad">
+                <div class="gallery-tag">CAD / MODEL BOWL</div>
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Siatka projektowa">
+            </div>
+             <div class="gallery-item foto">
+                <div class="gallery-tag">FOTO / WYKOŃCZENIE</div>
+                <img src="betonfaktury.webp" alt="Detal betonu">
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARZ BRIEF & KONTAKT -->
+    <section id="kontakt">
+        <div class="section-header">
+            <h2>BRIEF ZAMÓWIENIA</h2>
+            <span>SEC-04 // COMMS</span>
+        </div>
+
+        <div class="contact-grid">
+            <div class="brief-form">
+                <form onsubmit="event.preventDefault(); alert('Brief techniczny został przesłany do weryfikacji inżynieryjnej.');">
+                    <input type="text" placeholder="NAZWA INWESTORA / FIRMA" required>
+                    <input type="email" placeholder="ADRES E-MAIL" required>
+                    <input type="text" placeholder="LOKALIZACJA INWESTYCJI (MIASTO / DZIAŁKA)" required>
+                    <textarea placeholder="OPIS PROJEKTU (np. Skatepark 500m2, płyta denna, termin planowany na Q3)..." required></textarea>
+                    <button type="submit" class="btn" style="width: 100%;">WYŚLIJ DOKUMENT_</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">ŻELBET MSZANA SP. Z O.O.</h3>
+                <p class="tech-text" style="color: var(--bg-dark); margin-bottom: 0.5rem;">[BAZA SPRZĘTOWA]</p>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">ul. Przemysłowa 12<br>44-325 Mszana, Polska</p>
+                
+                <p class="tech-text" style="color: var(--bg-dark); margin-bottom: 0.5rem;">[ŁĄCZNOŚĆ]</p>
+                <p style="font-size: 1.2rem; font-weight: bold;">+48 32 123 45 67</p>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">biuro@zelbetmszana.pl</p>
+
+                <div class="map-container">
+                    <!-- Embedowana mapa Google -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d41113.68444317183!2d18.498425!3d49.9575914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47114c1143de8015%3A0xe21d0a5264b73b52!2sMszana!5e0!3m2!1spl!2spl!4v1698765432109!5m2!1spl!2spl" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>&copy; 2023 ŻELBET MSZANA. SYSTEMY MONOLITYCZNE.</div>
+        <div>DESIGNED TO LAST.</div>
+    </footer>
+
+    <!-- SKRYPTY -->
+    <script>
+        // 1. Logika Kalkulatora
+        const typeSelect = document.getElementById('calc-type');
+        const slider = document.getElementById('calc-slider');
+        const sliderValDisplay = document.getElementById('slider-val');
+        const resultDisplay = document.getElementById('calc-result');
+
+        function calculateCost() {
+            const pricePerSqm = parseInt(typeSelect.value);
+            const area = parseInt(slider.value);
+            const total = pricePerSqm * area;
+            
+            sliderValDisplay.textContent = area;
+            // Formatowanie liczby: 1 500 000 PLN
+            resultDisplay.textContent = total.toLocaleString('pl-PL') + ' PLN';
+        }
+
+        typeSelect.addEventListener('change', calculateCost);
+        slider.addEventListener('input', calculateCost);
+        calculateCost(); // init
+
+        // 2. Galeria Masonry Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Micro-interactions: Animowane liczniki (Intersection Observer)
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // Im mniejsza wartość, tym szybciej
+        let hasAnimated = false;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    animateCounters();
+                    hasAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.getElementById('stats-section'));
+
+    </script>
+</body>
+</html>
